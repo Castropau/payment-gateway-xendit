@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createOrder } from "@/lib/orders";
+// import { createOrder } from "@/lib/orders";
 
 interface CartItem {
   productId: string;
@@ -73,29 +73,29 @@ export async function POST(req: NextRequest) {
 
     console.log("📦 Full response body:", JSON.stringify(data, null, 2));
 
-    // Save order to database
-    try {
-      console.log("💾 Saving order to database...");
-      await createOrder({
-        external_id: data.external_id,
-        amount: data.amount,
-        description: description,
-        invoice_id: data.id,
-        invoice_url: data.invoice_url,
-        status: data.status,
-        items: items?.map(item => ({
-          product_id: item.productId,
-          name: item.name,
-          price: item.price,
-          quantity: item.quantity
-        }))
-      });
-      console.log("✅ Order saved to database successfully");
-    } catch (dbError) {
-      console.error("⚠️ Failed to save order to database:", dbError);
-      // Don't fail the payment creation if DB save fails
-      // but log the error for monitoring
-    }
+    // ❌ DATABASE DISABLED - Static mode only
+    // try {
+    //   console.log("💾 Saving order to database...");
+    //   await createOrder({
+    //     external_id: data.external_id,
+    //     amount: data.amount,
+    //     description: description,
+    //     invoice_id: data.id,
+    //     invoice_url: data.invoice_url,
+    //     status: data.status,
+    //     items: items?.map(item => ({
+    //       product_id: item.productId,
+    //       name: item.name,
+    //       price: item.price,
+    //       quantity: item.quantity
+    //     }))
+    //   });
+    //   console.log("✅ Order saved to database successfully");
+    // } catch (dbError) {
+    //   console.error("⚠️ Failed to save order to database:", dbError);
+    //   // Don't fail the payment creation if DB save fails
+    //   // but log the error for monitoring
+    // }
 
     return NextResponse.json(data);
   } catch (error: any) {
